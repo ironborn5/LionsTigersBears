@@ -6,6 +6,8 @@
 # Install packages if needed
 # install.packages("readxl")
 # install.packages("janitor")
+install.packages("psych")
+install.packages("corrplot")
 
 library(tidyverse)
 library(readxl)
@@ -33,3 +35,29 @@ df$sponsorship       <- as.factor(df$sponsorship)
 
 cat("Data loaded successfully:", nrow(df), "donors\n")
 View(df)
+
+
+# ── SCATTERPLOT MATRIX ──────────────────────────────────────────
+pairs(df[, c("age","lifetime_donation","avg_gift_size","number_of_gifts")])
+
+# ── CORRELATION MATRIX ──────────────────────────────────────────
+cor(df[, c("age","lifetime_donation","avg_gift_size","number_of_gifts")], use = "complete.obs")
+
+# ── ENHANCED: pairs with correlation coefficients ───────────────
+library(psych)
+pairs.panels(df[, c("age","lifetime_donation","avg_gift_size","number_of_gifts")],
+             method  = "pearson",
+             hist.col = "steelblue",
+             density  = TRUE,
+             ellipses = TRUE)
+
+# ── ENHANCED: correlation heatmap ───────────────────────────────
+library(corrplot)
+corrMatrix <- cor(df[, c("age","lifetime_donation","avg_gift_size","number_of_gifts")], use = "complete.obs")
+corrplot(corrMatrix, method = "color", type = "upper",
+         addCoef.col = "black", tl.col = "black")
+
+
+git add .
+git commit -m "your message"
+git push origin main
