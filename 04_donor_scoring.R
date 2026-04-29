@@ -2,7 +2,7 @@
 ## 04_donor_scoring.R                 ##
 ## Composite donor score + ask amount ##
 #######################################
-
+setwd("C:/Users/btleo/Documents/LionsTigersBears")
 source("01_data_prep.R")
 source("02_linear_regression.R")
 source("03_logistic_regression.R")

@@ -58,6 +58,3 @@ corrplot(corrMatrix, method = "color", type = "upper",
          addCoef.col = "black", tl.col = "black")
 
 
-git add .
-git commit -m "your message"
-git push origin main

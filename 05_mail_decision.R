@@ -120,3 +120,4 @@ cat("Total mail cost:       ", scales::dollar(total_cost), "\n")
 cat("Projected return:      ", scales::dollar(projected_rev), "\n")
 cat("Projected net profit:  ", scales::dollar(projected_profit), "\n")
 cat("Report saved to: LTB_Mail_Decision_Report.xlsx\n")
+
